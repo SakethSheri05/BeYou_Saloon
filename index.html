@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be You Salon · Kompally — Suchitra</title>
+<meta name="description" content="A premium beauty destination in Kompally–Suchitra, Hyderabad. Rated 4.7★ by 770+ clients. Hair, skin, bridal, grooming." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --black:        #0a0a0a;
+  --black-deep:   #050505;
+  --black-soft:   #131313;
+  --black-warm:   #181410;
+  --beige:        #f5efe6;
+  --beige-mute:   #cfc7b9;
+  --gold:         #c8a96a;
+  --gold-soft:    #d4b984;
+  --gold-deep:    #9a7f4d;
+  --line:         rgba(200,169,106,0.14);
+
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans:  'Inter', system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(.2,.8,.2,1);
+  --ease-soft: cubic-bezier(.25,.46,.45,.94);
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--black);
+  color:var(--beige);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* Custom selection */
+::selection{background:var(--gold);color:var(--black)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--gold-deep))}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+═══════════════════════════════════════════════════════════ */
+.serif{font-family:var(--serif)}
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:.7rem;
+}
+.eyebrow::before{
+  content:'';
+  width:32px;
+  height:1px;
+  background:var(--gold);
+  display:inline-block;
+}
+
+.h-display{
+  font-family:var(--serif);
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-.02em;
+  color:var(--beige);
+}
+.h-display em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--gold);
+}
+
+.h-section{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,5.5vw,4.6rem);
+  font-weight:400;
+  line-height:1.02;
+  letter-spacing:-.015em;
+  color:var(--beige);
+}
+.h-section em{font-style:italic;color:var(--gold);font-weight:300}
+
+.body-lg{
+  font-size:1.02rem;
+  color:var(--beige-mute);
+  line-height:1.85;
+  font-weight:300;
+}
+
+.body-mute{
+  font-size:.92rem;
+  color:rgba(245,239,230,0.55);
+  line-height:1.8;
+  font-weight:300;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════════════ */
+.container{
+  width:88%;
+  max-width:1280px;
+  margin:0 auto;
+}
+
+.container-sm{
+  width:88%;
+  max-width:880px;
+  margin:0 auto;
+}
+
+section{position:relative}
+
+.divider{
+  width:1px;
+  height:60px;
+  background:linear-gradient(transparent,var(--gold),transparent);
+  margin:0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.7rem;
+  padding:1.05rem 2.4rem;
+  font-family:var(--sans);
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  position:relative;
+  overflow:hidden;
+  transition:transform .5s var(--ease-luxe), box-shadow .5s var(--ease-luxe), color .4s var(--ease-luxe);
+  isolation:isolate;
+  white-space:nowrap;
+}
+.btn::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
+  transform:translateX(-100%);
+  transition:transform .9s var(--ease-luxe);
+  z-index:-1;
+}
+.btn:hover::after{transform:translateX(100%)}
+
+.btn-gold{
+  background:var(--gold);
+  color:var(--black);
+  box-shadow:0 0 0 0 rgba(200,169,106,0);
+}
+.btn-gold:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 50px -10px rgba(200,169,106,.55), 0 0 0 1px rgba(200,169,106,.4);
+}
+
+.btn-outline{
+  background:transparent;
+  color:var(--beige);
+  border:1px solid rgba(245,239,230,0.25);
+}
+.btn-outline:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 14px 36px -12px rgba(200,169,106,.3);
+}
+
+.btn-arrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding:.5rem 0;
+  border-bottom:1px solid var(--gold);
+  transition:gap .4s var(--ease-luxe);
+}
+.btn-arrow:hover{gap:1rem}
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════════════════════ */
+#scroll-progress{
+  position:fixed;
+  top:0;left:0;
+  height:2px;
+  width:0;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-soft));
+  z-index:9999;
+  transition:width .15s linear;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════ */
+nav{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  z-index:1000;
+  padding:1.6rem 0;
+  transition:padding .5s var(--ease-luxe), background .5s var(--ease-luxe), backdrop-filter .5s, border-color .5s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  padding:1rem 0;
+  background:rgba(10,10,10,.78);
+  backdrop-filter:blur(22px) saturate(140%);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-logo{
+  font-family:var(--serif);
+  font-size:1.55rem;
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--beige);
+}
+.nav-logo em{font-style:italic;color:var(--gold);font-weight:400}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:2.6rem;
+  list-style:none;
+}
+.nav-links a{
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.7);
+  position:relative;
+  transition:color .35s var(--ease-luxe);
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0; bottom:-6px;
+  width:0; height:1px;
+  background:var(--gold);
+  transition:width .45s var(--ease-luxe);
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+
+.nav-cta{
+  padding:.65rem 1.6rem;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  background:var(--gold);
+  color:var(--black);
+  transition:transform .4s var(--ease-luxe), box-shadow .4s var(--ease-luxe);
+}
+.nav-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px -6px rgba(200,169,106,.45);
+}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:6px;padding:6px;cursor:pointer}
+.hamburger span{display:block;width:26px;height:1px;background:var(--beige);transition:.4s var(--ease-luxe)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  background:var(--black-deep);
+  z-index:998;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s var(--ease-luxe);
+}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{
+  font-family:var(--serif);
+  font-size:2.4rem;
+  font-style:italic;
+  color:var(--beige);
+  transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════ */
+#hero{
+  position:relative;
+  height:100svh;
+  min-height:680px;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  padding-bottom:9vh;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:-5%;
+  background-image:url('Images/MAIN_PAGE_BACKGROUND.jpg');
+  background-size:cover;
+  background-position:center 35%;
+  transform:scale(1.15);
+  animation:kenBurns 22s var(--ease-soft) forwards;
+  will-change:transform;
+}
+@keyframes kenBurns{
+  from{transform:scale(1.15) translate(0,0)}
+  to  {transform:scale(1.02) translate(-1.5%,-1%)}
+}
+
+.hero-grain{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.4;
+  mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(10,10,10,.4) 0%,rgba(10,10,10,.15) 30%,rgba(10,10,10,.55) 75%,rgba(10,10,10,.95) 100%),
+    radial-gradient(ellipse at 30% 60%, transparent 0%, rgba(10,10,10,.55) 70%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:3rem;
+  flex-wrap:wrap;
+}
+
+.hero-meta{
+  position:absolute;
+  top:13vh; left:0;
+  z-index:3;
+  width:100%;
+}
+.hero-meta-inner{
+  display:flex;
+  justify-content:space-between;
+  font-size:.7rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.55);
+}
+.hero-meta-inner span{display:inline-flex;align-items:center;gap:.6rem}
+
+.hero-headline{
+  flex:1 1 600px;
+  max-width:760px;
+}
+.hero-headline-text{
+  font-family:var(--serif);
+  font-size:clamp(3.6rem,9vw,8.4rem);
+  font-weight:300;
+  line-height:.96;
+  letter-spacing:-.025em;
+  color:#fff;
+}
+.hero-headline-text em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--gold-soft);
+  display:block;
+}
+.hero-headline-text .word{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:bottom;
+}
+.hero-headline-text .word > span{
+  display:inline-block;
+  transform:translateY(110%);
+  animation:wordIn 1.1s var(--ease-luxe) forwards;
+}
+@keyframes wordIn{to{transform:translateY(0)}}
+
+.hero-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:3rem;
+  margin-top:2rem;
+  flex-wrap:wrap;
+}
+
+.hero-side{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:1rem;
+  text-align:right;
+}
+.hero-rating-num{
+  font-family:var(--serif);
+  font-size:3.2rem;
+  font-weight:300;
+  color:var(--gold);
+  line-height:1;
+  letter-spacing:-.02em;
+}
+.hero-rating-stars{
+  font-size:.9rem;
+  color:var(--gold);
+  letter-spacing:.3em;
+}
+.hero-rating-text{
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.55);
+}
+
+.hero-actions{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 1s var(--ease-luxe) 1.6s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+.hero-scroll-indicator{
+  position:absolute;
+  bottom:2.5rem;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+  opacity:0;
+  animation:fadeIn 1s ease 2.2s forwards;
+}
+.hero-scroll-indicator span{
+  font-size:.62rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.45);
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+}
+.hero-scroll-line{
+  width:1px;
+  height:54px;
+  background:linear-gradient(var(--gold),transparent);
+  position:relative;
+  overflow:hidden;
+}
+.hero-scroll-line::after{
+  content:'';
+  position:absolute;
+  top:-100%;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(var(--gold),transparent);
+  animation:scrollDot 2.4s var(--ease-soft) infinite;
+}
+@keyframes scrollDot{
+  0%{top:-100%}
+  100%{top:100%}
+}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ═══════════════════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════════════════ */
+.marquee{
+  background:var(--black);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:1.6rem 0;
+  overflow:hidden;
+}
+.marquee-track{
+  display:flex;
+  gap:5rem;
+  animation:scroll-marquee 36s linear infinite;
+  white-space:nowrap;
+  width:max-content;
+}
+.marquee-item{
+  display:inline-flex;
+  align-items:center;
+  gap:1.6rem;
+  font-family:var(--serif);
+  font-size:1.5rem;
+  font-style:italic;
+  font-weight:400;
+  color:rgba(245,239,230,.55);
+}
+.marquee-item .star{color:var(--gold);font-style:normal}
+@keyframes scroll-marquee{
+  to{transform:translateX(-50%)}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TRUST IMPACT (oversized 4.7)
+═══════════════════════════════════════════════════════════ */
+#trust{
+  padding:14rem 0 12rem;
+  position:relative;
+  background:var(--black);
+  overflow:hidden;
+}
+
+.trust-bg-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--serif);
+  font-size:clamp(8rem,20vw,18rem);
+  font-weight:300;
+  font-style:italic;
+  color:rgba(200,169,106,0.04);
+  white-space:nowrap;
+  letter-spacing:-.02em;
+  pointer-events:none;
+  z-index:0;
+}
+
+.trust-content{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:6rem;
+  align-items:center;
+}
+
+.trust-rating{
+  text-align:center;
+}
+.trust-num{
+  font-family:var(--serif);
+  font-size:clamp(8rem,15vw,14rem);
+  font-weight:300;
+  line-height:.85;
+  letter-spacing:-.04em;
+  color:var(--beige);
+  position:relative;
+  display:inline-block;
+}
+.trust-num em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--gold);
+}
+.trust-num sup{
+  font-size:.3em;
+  color:var(--gold);
+  vertical-align:super;
+  position:absolute;
+  top:0.05em;
+  margin-left:.05em;
+}
+.trust-stars{
+  font-size:1.4rem;
+  letter-spacing:.4em;
+  color:var(--gold);
+  margin-top:1rem;
+}
+.trust-meta{
+  font-size:.74rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.5);
+  margin-top:1.4rem;
+}
+
+.trust-text .h-section{margin-top:1.4rem}
+.trust-text .body-lg{margin-top:2rem;max-width:520px}
+
+.trust-cards{
+  overflow:hidden;
+  margin-top:6rem;
+  position:relative;
+  z-index:2;
+  mask-image:linear-gradient(90deg,transparent 0,black 6%,black 94%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,black 6%,black 94%,transparent 100%);
+}
+.review-track{
+  display:flex;
+  gap:1.5rem;
+  width:max-content;
+  animation:reviewScroll 16.4s linear infinite;
+}
+.review-track:hover{animation-play-state:paused}
+@keyframes reviewScroll{
+  from{transform:translateX(calc(-8 * (340px + 1.5rem)))}
+  to{transform:translateX(0)}
+}
+.trust-card{
+  flex:0 0 340px;
+  width:340px;
+  padding:2rem;
+  background:linear-gradient(180deg,var(--black-soft),var(--black));
+  border:1px solid var(--line);
+  position:relative;
+  transition:border-color .5s var(--ease-luxe), transform .5s var(--ease-luxe), box-shadow .5s var(--ease-luxe);
+}
+.trust-card:hover{
+  border-color:rgba(200,169,106,.35);
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.5), 0 0 0 1px rgba(200,169,106,.15);
+}
+.trust-card .stars{
+  color:var(--gold);
+  font-size:.85rem;
+  letter-spacing:.25em;
+}
+.trust-card .quote{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.98rem;
+  font-weight:400;
+  line-height:1.55;
+  margin-top:1.2rem;
+  color:var(--beige);
+  display:-webkit-box;
+  -webkit-line-clamp:5;
+  line-clamp:5;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.trust-card .author{
+  margin-top:2rem;
+  padding-top:1.4rem;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.trust-card .author-mark{
+  width:38px;
+  height:38px;
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.95rem;
+  color:var(--gold);
+}
+.trust-card .author-name{
+  font-size:.88rem;
+  color:var(--beige);
+  font-weight:400;
+}
+.trust-card .author-detail{
+  font-size:.7rem;
+  color:rgba(245,239,230,.4);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:.2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PHILOSOPHY / SPLIT-LOCK
+═══════════════════════════════════════════════════════════ */
+#philosophy{
+  padding:12rem 0;
+  position:relative;
+  overflow:hidden;
+  background:var(--black-warm);
+}
+
+.split-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8rem;
+  align-items:center;
+}
+
+.split-image-wrap{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+}
+
+.mask-reveal{
+  position:relative;
+  overflow:hidden;
+}
+.mask-reveal img,
+.mask-reveal .mask-bg{
+  transform:scale(1.15);
+  transition:transform 1.4s var(--ease-luxe);
+}
+.mask-reveal::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--black);
+  transform-origin:left;
+  transition:transform 1.2s var(--ease-luxe);
+  z-index:2;
+}
+.mask-reveal.in-view::after{transform:scaleX(0)}
+.mask-reveal.in-view img,
+.mask-reveal.in-view .mask-bg{transform:scale(1.0)}
+
+.split-image-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.split-image-tag{
+  position:absolute;
+  bottom:1.5rem;
+  left:1.5rem;
+  z-index:3;
+  background:rgba(10,10,10,.75);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  padding:.8rem 1.2rem;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.95rem;
+  color:var(--beige);
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .8s ease 1s, transform .8s ease 1s;
+}
+.mask-reveal.in-view + .split-image-tag,
+.mask-reveal.in-view ~ .split-image-tag{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.split-text > * + *{margin-top:1.6rem}
+.split-text .body-lg{max-width:520px}
+
+.split-list{
+  list-style:none;
+  margin-top:2.5rem;
+  display:flex;
+  flex-direction:column;
+}
+.split-list li{
+  padding:1.3rem 0;
+  border-top:1px solid var(--line);
+  font-size:.95rem;
+  color:var(--beige-mute);
+  display:flex;
+  justify-content:space-between;
+  gap:2rem;
+  align-items:center;
+}
+.split-list li:last-child{border-bottom:1px solid var(--line)}
+.split-list li .num{
+  font-family:var(--serif);
+  font-size:.85rem;
+  color:var(--gold);
+  letter-spacing:.1em;
+  flex-shrink:0;
+}
+.split-list li strong{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  color:var(--beige);
+  font-size:1.15rem;
+  flex:1;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════════════════════ */
+#services{
+  padding:12rem 0;
+  background:var(--black);
+  position:relative;
+}
+
+.services-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  margin-bottom:7rem;
+  align-items:end;
+}
+.services-header .body-lg{max-width:480px;margin-left:auto}
+
+.services-list{
+  border-top:1px solid var(--line);
+}
+
+.service-row{
+  display:grid;
+  grid-template-columns:80px 1.4fr 2fr 1fr;
+  gap:3rem;
+  align-items:center;
+  padding:2.6rem 0;
+  border-bottom:1px solid var(--line);
+  transition:padding .5s var(--ease-luxe);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.service-row::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,rgba(200,169,106,.04),transparent);
+  transform:translateX(-100%);
+  transition:transform .9s var(--ease-luxe);
+  z-index:0;
+}
+.service-row:hover::before{transform:translateX(100%)}
+.service-row > *{position:relative;z-index:1}
+
+.service-row:hover{padding-left:1.5rem;padding-right:1.5rem}
+
+.service-num{
+  font-family:var(--serif);
+  font-size:.95rem;
+  color:var(--gold);
+  letter-spacing:.1em;
+  font-style:italic;
+}
+
+.service-title{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:400;
+  color:var(--beige);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  transition:color .4s var(--ease-luxe), transform .5s var(--ease-luxe);
+}
+.service-row:hover .service-title{
+  color:var(--gold);
+  transform:translateX(8px);
+}
+
+.service-desc{
+  font-size:.92rem;
+  color:rgba(245,239,230,.5);
+  line-height:1.7;
+  font-weight:300;
+  max-width:420px;
+}
+
+.service-cta{
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.4);
+  text-align:right;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:.5rem;
+  transition:color .4s, gap .4s var(--ease-luxe);
+}
+.service-row:hover .service-cta{
+  color:var(--gold);
+  gap:1rem;
+}
+
+.service-tags{
+  display:flex;
+  gap:.6rem;
+  margin-top:.7rem;
+  flex-wrap:wrap;
+}
+.service-tags span{
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.35);
+  padding:.3rem .7rem;
+  border:1px solid var(--line);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIGNATURE: BEFORE / AFTER
+═══════════════════════════════════════════════════════════ */
+#signature{
+  padding:12rem 0 14rem;
+  background:var(--black-deep);
+  position:relative;
+  overflow:hidden;
+}
+
+.signature-bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at top, rgba(200,169,106,.08), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(200,169,106,.04), transparent 60%);
+  pointer-events:none;
+}
+
+.signature-header{
+  text-align:center;
+  margin-bottom:5rem;
+  position:relative;
+  z-index:2;
+}
+.signature-header .h-section{margin-top:1.5rem}
+.signature-header .body-lg{
+  max-width:540px;
+  margin:1.8rem auto 0;
+}
+
+.compare-wrap{
+  position:relative;
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  user-select:none;
+  cursor:ew-resize;
+  border:1px solid var(--line);
+  background:var(--black);
+  z-index:2;
+}
+
+.compare-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+
+.compare-after-wrap{
+  position:absolute;
+  inset:0;
+  width:50%;
+  overflow:hidden;
+  pointer-events:none;
+  border-right:1px solid var(--gold);
+}
+.compare-after-wrap .compare-img{
+  width:calc(100% / 0.5);
+  /* the img will be sized full width of inner wrap; we override below */
+}
+
+/* Simpler: use clip-path on top image */
+.compare-top{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  clip-path:inset(0 50% 0 0);
+  transition:clip-path 0s;
+  pointer-events:none;
+}
+
+.compare-divider{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:2px;
+  height:100%;
+  background:var(--gold);
+  z-index:3;
+  pointer-events:none;
+  box-shadow:0 0 24px rgba(200,169,106,.5);
+}
+
+.compare-handle{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--black);
+  font-size:1rem;
+  z-index:4;
+  pointer-events:none;
+  box-shadow:0 0 0 4px rgba(10,10,10,.7), 0 12px 32px rgba(0,0,0,.5);
+  animation:handlePulse 2.4s ease infinite;
+}
+@keyframes handlePulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(10,10,10,.7), 0 12px 32px rgba(0,0,0,.5), 0 0 0 0 rgba(200,169,106,.5)}
+  50%   {box-shadow:0 0 0 4px rgba(10,10,10,.7), 0 12px 32px rgba(0,0,0,.5), 0 0 0 14px rgba(200,169,106,0)}
+}
+
+.compare-label{
+  position:absolute;
+  top:1.5rem;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1rem;
+  letter-spacing:.05em;
+  background:rgba(10,10,10,.7);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+  padding:.5rem 1rem;
+  z-index:3;
+  pointer-events:none;
+}
+.compare-label.before{left:1.5rem;color:var(--beige-mute)}
+.compare-label.after{right:1.5rem;color:var(--gold)}
+
+.compare-hint{
+  text-align:center;
+  margin-top:1.8rem;
+  font-size:.7rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(245,239,230,.4);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BRIDAL — FULL WIDTH CINEMATIC
+═══════════════════════════════════════════════════════════ */
+#bridal{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.bridal-bg{
+  position:absolute;
+  inset:-5%;
+  background-image:url('Images/hair_5.jpg');
+  background-size:cover;
+  background-position:center;
+  will-change:transform;
+}
+.bridal-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(110deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 50%,rgba(10,10,10,.2) 100%);
+}
+
+.bridal-content{
+  position:relative;
+  z-index:2;
+  padding:14rem 0;
+  max-width:640px;
+}
+
+.bridal-quote{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.05rem,1.5vw,1.25rem);
+  color:var(--gold);
+  margin-top:2rem;
+  line-height:1.6;
+  font-weight:400;
+}
+
+.bridal-actions{
+  margin-top:3rem;
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+.bridal-side-meta{
+  position:absolute;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%) rotate(90deg);
+  transform-origin:right center;
+  font-size:.7rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:rgba(200,169,106,.4);
+  z-index:2;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GALLERY (asymmetric)
+═══════════════════════════════════════════════════════════ */
+#gallery{
+  padding:12rem 0;
+  background:var(--black);
+}
+
+.gallery-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:5rem;
+  gap:3rem;
+  flex-wrap:wrap;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:140px;
+  gap:1rem;
+}
+
+.gx-1{grid-column:span 5;grid-row:span 3}
+.gx-2{grid-column:span 4;grid-row:span 2}
+.gx-3{grid-column:span 3;grid-row:span 2}
+.gx-4{grid-column:span 4;grid-row:span 2}
+.gx-5{grid-column:span 3;grid-row:span 3}
+.gx-6{grid-column:span 5;grid-row:span 2}
+.gx-7{grid-column:span 4;grid-row:span 2}
+.gx-8{grid-column:span 4;grid-row:span 2}
+.gx-9{grid-column:span 4;grid-row:span 2}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  background:var(--black-soft);
+}
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s var(--ease-luxe), filter .8s ease;
+  filter:saturate(.92) contrast(1.02);
+}
+.gallery-item:hover img{
+  transform:scale(1.08);
+  filter:saturate(1.08) contrast(1.06);
+}
+.gallery-item::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,.7));
+  opacity:.7;
+  transition:opacity .5s ease;
+}
+.gallery-item:hover::after{opacity:.5}
+
+.gallery-caption{
+  position:absolute;
+  left:1.4rem;
+  bottom:1.2rem;
+  z-index:2;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.95rem;
+  color:var(--beige);
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .5s ease, transform .5s var(--ease-luxe);
+}
+.gallery-item:hover .gallery-caption{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PARALLAX QUOTE
+═══════════════════════════════════════════════════════════ */
+#quote-block{
+  padding:14rem 0;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.quote-bg-layer{
+  position:absolute;
+  inset:-30%;
+  background-image:url('Images/kareya-saleh-tLKOj6cNwe0-unsplash.jpg');
+  background-size:cover;
+  background-position:center;
+  filter:brightness(.35) contrast(1.1) saturate(.8);
+  will-change:transform;
+}
+.quote-bg-layer::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,var(--black) 0%, transparent 25%, transparent 75%, var(--black) 100%);
+}
+#quote-block .container-sm{position:relative;z-index:2}
+.quote-mark{
+  font-family:var(--serif);
+  font-size:6rem;
+  color:var(--gold);
+  opacity:.4;
+  display:block;
+  line-height:0.3;
+  margin-bottom:2rem;
+}
+.quote-body{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3.5vw,2.6rem);
+  font-style:italic;
+  font-weight:400;
+  color:var(--beige);
+  line-height:1.45;
+}
+.quote-author{
+  margin-top:2.5rem;
+  font-size:.72rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LOCATION
+═══════════════════════════════════════════════════════════ */
+#location{
+  padding:12rem 0;
+  background:var(--black);
+}
+
+.location-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:5rem;
+  align-items:start;
+  margin-top:5rem;
+}
+
+.contact-block{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  background:var(--line);
+}
+
+.contact-row{
+  display:grid;
+  grid-template-columns:130px 1fr;
+  gap:2rem;
+  padding:2rem 0;
+  background:var(--black);
+  align-items:start;
+  transition:padding .4s var(--ease-luxe);
+}
+.contact-row:hover{padding-left:1rem}
+
+.contact-label{
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding-top:.3rem;
+}
+.contact-value{
+  font-family:var(--serif);
+  font-size:1.15rem;
+  font-weight:400;
+  color:var(--beige);
+  line-height:1.6;
+}
+.contact-value a{transition:color .3s}
+.contact-value a:hover{color:var(--gold)}
+.contact-sub{
+  font-family:var(--sans);
+  font-size:.85rem;
+  color:rgba(245,239,230,.5);
+  margin-top:.4rem;
+  font-weight:300;
+}
+
+.hours{
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+}
+.hours-row{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--sans);
+  font-size:.88rem;
+  font-weight:300;
+}
+.hours-row strong{color:var(--beige);font-weight:400}
+.hours-row span{color:var(--beige-mute)}
+
+.map-frame{
+  position:relative;
+  aspect-ratio:1/1.05;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.map-frame iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  filter:grayscale(60%) contrast(1.1) brightness(.8);
+  transition:filter .8s ease;
+}
+.map-frame:hover iframe{filter:grayscale(0%) contrast(1) brightness(1)}
+
+.map-tag{
+  position:absolute;
+  bottom:1.5rem;
+  left:1.5rem;
+  background:var(--black);
+  border:1px solid var(--gold);
+  padding:1.2rem 1.6rem;
+  z-index:2;
+  max-width:280px;
+}
+.map-tag .h-display{font-size:1.3rem;font-style:italic}
+.map-tag .body-mute{font-size:.78rem;margin-top:.4rem}
+
+/* ═══════════════════════════════════════════════════════════
+   FINAL CTA
+═══════════════════════════════════════════════════════════ */
+#cta{
+  position:relative;
+  padding:14rem 0;
+  text-align:center;
+  overflow:hidden;
+}
+.cta-bg{
+  position:absolute;
+  inset:-5%;
+  background-image:url('Images/interior_3.jpg');
+  background-size:cover;
+  background-position:center;
+  filter:brightness(.5);
+  will-change:transform;
+}
+.cta-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center, rgba(10,10,10,.7), rgba(10,10,10,.95));
+}
+
+.cta-content{
+  position:relative;
+  z-index:2;
+}
+.cta-content .h-section{
+  font-size:clamp(2.6rem,6vw,5.4rem);
+  margin-top:1.5rem;
+}
+.cta-content .body-lg{
+  max-width:560px;
+  margin:2rem auto 0;
+}
+.cta-actions{
+  display:flex;
+  gap:1.2rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:3.5rem;
+}
+
+.cta-marquee-text{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.9rem;
+  color:var(--gold);
+  margin-top:2rem;
+  letter-spacing:.05em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer{
+  background:var(--black-deep);
+  border-top:1px solid var(--line);
+  padding:6rem 0 2rem;
+}
+
+.footer-top{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;
+  padding-bottom:4rem;
+  border-bottom:1px solid var(--line);
+}
+
+.footer-brand-large{
+  font-family:var(--serif);
+  font-size:2rem;
+  font-weight:500;
+  color:var(--beige);
+  letter-spacing:-.01em;
+}
+.footer-brand-large em{font-style:italic;color:var(--gold);font-weight:400}
+.footer-tagline{
+  font-size:.92rem;
+  color:rgba(245,239,230,.4);
+  margin-top:1.2rem;
+  line-height:1.7;
+  max-width:340px;
+}
+
+.footer-col h4{
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1.6rem;
+}
+.footer-links{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:.85rem;
+}
+.footer-links a{
+  font-size:.88rem;
+  color:rgba(245,239,230,.5);
+  font-weight:300;
+  transition:color .3s, padding-left .3s;
+}
+.footer-links a:hover{color:var(--gold);padding-left:.4rem}
+
+.footer-bottom{
+  padding-top:2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1rem;
+  font-size:.74rem;
+  color:rgba(245,239,230,.3);
+  letter-spacing:.05em;
+}
+.footer-bottom a{color:var(--gold)}
+
+/* ═══════════════════════════════════════════════════════════
+   FLOATING BUTTONS
+═══════════════════════════════════════════════════════════ */
+.fab-whatsapp{
+  position:fixed;
+  bottom:1.8rem;
+  right:1.8rem;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25d366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:900;
+  color:#fff;
+  box-shadow:0 12px 30px rgba(37,211,102,.4);
+  transition:transform .4s var(--ease-luxe);
+  animation:waPulse 2.6s ease infinite;
+}
+.fab-whatsapp:hover{transform:translateY(-4px) scale(1.06)}
+.fab-whatsapp svg{width:28px;height:28px}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 12px 30px rgba(37,211,102,.4), 0 0 0 0 rgba(37,211,102,.5)}
+  60%   {box-shadow:0 12px 30px rgba(37,211,102,.4), 0 0 0 18px rgba(37,211,102,0)}
+}
+
+.fab-top{
+  position:fixed;
+  bottom:1.8rem;
+  left:1.8rem;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:rgba(10,10,10,.7);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  z-index:900;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(15px);
+  transition:opacity .5s var(--ease-luxe), transform .5s var(--ease-luxe), background .4s, border-color .4s;
+}
+.fab-top.show{
+  opacity:1;
+  pointer-events:all;
+  transform:translateY(0);
+}
+.fab-top:hover{
+  background:var(--gold);
+  color:var(--black);
+  border-color:var(--gold);
+}
+.fab-top svg{width:16px;height:16px}
+
+/* Floating Book Appointment pill (sits above the scroll-to-top FAB) */
+.fab-book{
+  position:fixed;
+  bottom:5rem;
+  left:1.8rem;
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.75rem 1.3rem;
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(10,10,10,.45);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(200,169,106,.45);
+  border-radius:999px;
+  z-index:900;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(15px);
+  transition:opacity .5s var(--ease-luxe), transform .5s var(--ease-luxe), background .4s, color .4s, border-color .4s, box-shadow .4s;
+}
+.fab-book.show{
+  opacity:1;
+  pointer-events:all;
+  transform:translateY(0);
+}
+.fab-book svg{width:14px;height:14px;stroke:currentColor}
+.fab-book:hover{
+  transform:translateY(-3px);
+  background:var(--gold);
+  color:var(--black);
+  border-color:var(--gold);
+  box-shadow:0 16px 36px -10px rgba(200,169,106,.45);
+}
+
+@media (max-width:768px){
+  .fab-book{
+    bottom:4.4rem;
+    left:1.2rem;
+    padding:.65rem 1rem;
+    font-size:.62rem;
+    letter-spacing:.18em;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REVEAL UTILITIES
+═══════════════════════════════════════════════════════════ */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1s var(--ease-luxe), transform 1s var(--ease-luxe);
+}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+.reveal-left{
+  opacity:0;
+  transform:translateX(-50px);
+  transition:opacity 1.1s var(--ease-luxe), transform 1.1s var(--ease-luxe);
+}
+.reveal-left.in-view{opacity:1;transform:translateX(0)}
+
+.reveal-right{
+  opacity:0;
+  transform:translateX(50px);
+  transition:opacity 1.1s var(--ease-luxe), transform 1.1s var(--ease-luxe);
+}
+.reveal-right.in-view{opacity:1;transform:translateX(0)}
+
+.line-reveal{
+  display:block;
+  overflow:hidden;
+}
+.line-reveal > span{
+  display:block;
+  transform:translateY(110%);
+  transition:transform 1.1s var(--ease-luxe);
+}
+.line-reveal.in-view > span{transform:translateY(0)}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width:1024px){
+  .trust-content{grid-template-columns:1fr;gap:4rem;text-align:center}
+  .trust-rating .trust-num{font-size:9rem}
+  .trust-card{flex:0 0 300px;width:300px}
+  .split-section{grid-template-columns:1fr;gap:4rem}
+  .services-header{grid-template-columns:1fr;gap:2rem}
+  .service-row{grid-template-columns:60px 1.4fr 1.6fr 90px;gap:2rem}
+  .gx-1{grid-column:span 12;grid-row:span 3}
+  .gx-2,.gx-3,.gx-4,.gx-5,.gx-6,.gx-7,.gx-8,.gx-9{grid-column:span 6;grid-row:span 2}
+  .location-grid{grid-template-columns:1fr;gap:3rem}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+
+  #hero{padding-bottom:10vh;min-height:600px}
+  .hero-meta{display:none}
+  .hero-headline-text{font-size:3.2rem}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .hero-side{align-items:flex-start;text-align:left}
+
+  .marquee-item{font-size:1.1rem}
+
+  #trust{padding:8rem 0}
+  .trust-cards{margin-top:3rem}
+  .trust-card{flex:0 0 260px;width:260px;padding:1.5rem}
+
+  .h-section{font-size:2.4rem}
+
+  #philosophy,#services,#signature,#gallery,#location{padding:7rem 0}
+
+  .service-row{
+    grid-template-columns:50px 1fr;
+    gap:1rem;
+    padding:1.6rem 0;
+  }
+  .service-desc,.service-cta{display:none}
+  .service-title{font-size:1.5rem}
+
+  #signature{padding:7rem 0 9rem}
+  .compare-handle{width:44px;height:44px;font-size:.9rem}
+
+  #bridal{min-height:auto}
+  .bridal-content{padding:8rem 0}
+  .bridal-side-meta{display:none}
+
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .gx-1,.gx-2,.gx-3,.gx-4,.gx-5,.gx-6,.gx-7,.gx-8,.gx-9{grid-column:span 1;grid-row:span 1}
+  .gx-1,.gx-5{grid-row:span 2}
+
+  #quote-block{padding:8rem 0}
+
+  .contact-row{grid-template-columns:1fr;gap:.6rem;padding:1.5rem 0}
+  .map-tag{padding:.9rem 1rem;max-width:240px}
+
+  #cta{padding:8rem 0}
+
+  .footer-top{grid-template-columns:1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+
+  .fab-whatsapp{width:52px;height:52px;bottom:1.2rem;right:1.2rem}
+  .fab-whatsapp svg{width:24px;height:24px}
+  .fab-top{width:42px;height:42px;bottom:1.2rem;left:1.2rem}
+}
+
+@media (max-width:480px){
+  .hero-headline-text{font-size:2.6rem}
+  .trust-num{font-size:7rem !important}
+  .h-section{font-size:2rem}
+  .compare-label{font-size:.75rem;padding:.4rem .7rem;top:1rem}
+  .compare-label.before{left:1rem}
+  .compare-label.after{right:1rem}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">Be<em>You</em></a>
+    <ul class="nav-links">
+      <li><a href="#trust">Story</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#signature">Transformation</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Visit</a></li>
+    </ul>
+    <a href="tel:+919014113750" class="nav-cta">Book Now</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#trust" class="m-link">Story</a>
+  <a href="#services" class="m-link">Services</a>
+  <a href="#signature" class="m-link">Transformation</a>
+  <a href="#gallery" class="m-link">Gallery</a>
+  <a href="#location" class="m-link">Visit</a>
+  <a href="tel:+919014113750" class="btn btn-gold m-link" style="margin-top:1rem">Book Appointment</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-meta">
+    <div class="container hero-meta-inner">
+      <span>Be You Salon</span>
+      <span>Estd. Kompally — Suchitra</span>
+    </div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-headline">
+      <h1 class="hero-headline-text" id="heroHeadline">
+        <span class="word"><span style="animation-delay:.4s">Where</span></span>
+        <span class="word"><span style="animation-delay:.5s">Beauty</span></span>
+        <span class="word"><span style="animation-delay:.6s">Meets</span></span>
+        <em>
+          <span class="word"><span style="animation-delay:.85s">Precision</span></span>
+        </em>
+      </h1>
+      <div class="hero-bottom">
+        <div class="hero-actions">
+          <a href="tel:+919014113750" class="btn btn-gold">Book Appointment</a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-rating-num">4.7<span style="font-size:.4em;color:var(--gold)">★</span></div>
+      <div class="hero-rating-stars">★★★★★</div>
+      <div class="hero-rating-text">770+ Happy Clients</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Hair Artistry <span class="star">✦</span></span>
+    <span class="marquee-item">Skin & Glow <span class="star">✦</span></span>
+    <span class="marquee-item">Bridal Couture <span class="star">✦</span></span>
+    <span class="marquee-item">Refined Grooming <span class="star">✦</span></span>
+    <span class="marquee-item">Spa Rituals <span class="star">✦</span></span>
+    <span class="marquee-item">Hair Artistry <span class="star">✦</span></span>
+    <span class="marquee-item">Skin & Glow <span class="star">✦</span></span>
+    <span class="marquee-item">Bridal Couture <span class="star">✦</span></span>
+    <span class="marquee-item">Refined Grooming <span class="star">✦</span></span>
+    <span class="marquee-item">Spa Rituals <span class="star">✦</span></span>
+  </div>
+</div>
+
+<!-- ═══════════════════ TRUST ═══════════════════ -->
+<section id="trust">
+  <div class="trust-bg-text">excellence</div>
+
+  <div class="container">
+    <div class="trust-content">
+
+      <div class="trust-rating reveal">
+        <div class="trust-num">4.<em>7</em><sup>★</sup></div>
+        <div class="trust-stars">★★★★★</div>
+        <div class="trust-meta">Verified · 770+ Reviews</div>
+      </div>
+
+      <div class="trust-text reveal-right">
+        <span class="eyebrow">Our Reputation</span>
+        <h2 class="h-section">Trusted by hundreds<br/>across <em>Kompally & Suchitra.</em></h2>
+        <p class="body-lg">A salon is more than mirrors and chairs — it's a place people return to. For nearly a decade, we've quietly built a reputation rooted in craftsmanship, consistency, and genuine care for every face that walks through our doors.</p>
+      </div>
+
+    </div>
+
+    <div class="trust-cards">
+      <div class="review-track">
+
+        <!-- Card 1 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Each visit is better than the last. They genuinely listen — my hair has never looked this healthy."</p>
+          <div class="author">
+            <div class="author-mark">P</div>
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-detail">Hair Colour & Care</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"My bridal package was beyond what I imagined. Patient, professional, and genuinely artistic."</p>
+          <div class="author">
+            <div class="author-mark">S</div>
+            <div>
+              <div class="author-name">Sneha Reddy</div>
+              <div class="author-detail">Bridal · Nov 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Best facial I've had in Hyderabad. The ambience is calming, results glowing for weeks afterward."</p>
+          <div class="author">
+            <div class="author-mark">A</div>
+            <div>
+              <div class="author-name">Anjali M.</div>
+              <div class="author-detail">Skin & Spa</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"I got my hair color and nails done here and had a wonderful experience. Special thanks to Arif for the hair color — Akhila did my nails and her art is very precise and absolutely amazing!"</p>
+          <div class="author">
+            <div class="author-mark">V</div>
+            <div>
+              <div class="author-name">Varshini Shatagopam</div>
+              <div class="author-detail">Hair Colour & Nails</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"An unassuming place for excellent customer service. Kind and polite staff. 5-star service by hair stylist Sam — genuine advice, not just upselling. Clean and hygienic."</p>
+          <div class="author">
+            <div class="author-mark">S</div>
+            <div>
+              <div class="author-name">Santosh Chaurasia</div>
+              <div class="author-detail">Hair Styling · Local Guide</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Amazed at the excellent service by Sameer, Malleshwari, and Varsha. Jaipal even sourced a product they don't carry just to help me out. Truly exceptional customer care — highly recommend."</p>
+          <div class="author">
+            <div class="author-mark">L</div>
+            <div>
+              <div class="author-name">Lalith Raj G.</div>
+              <div class="author-detail">Hair Care</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"First time at BU and I was apprehensive — they proved me completely wrong. Absolutely perfect service, 100% satisfied. The overall environment was superb. Thank you Be You!"</p>
+          <div class="author">
+            <div class="author-mark">J</div>
+            <div>
+              <div class="author-name">Jeevitha Mareedu</div>
+              <div class="author-detail">First Visit</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Got my haircut done by Sameer — he did an awesome job! Really happy with the look and styling. Highly recommend!"</p>
+          <div class="author">
+            <div class="author-mark">G</div>
+            <div>
+              <div class="author-name">Gudivada Narendra Babu</div>
+              <div class="author-detail">Haircut & Styling</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicates for seamless loop -->
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Each visit is better than the last. They genuinely listen — my hair has never looked this healthy."</p>
+          <div class="author">
+            <div class="author-mark">P</div>
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-detail">Hair Colour & Care</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"My bridal package was beyond what I imagined. Patient, professional, and genuinely artistic."</p>
+          <div class="author">
+            <div class="author-mark">S</div>
+            <div>
+              <div class="author-name">Sneha Reddy</div>
+              <div class="author-detail">Bridal · Nov 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Best facial I've had in Hyderabad. The ambience is calming, results glowing for weeks afterward."</p>
+          <div class="author">
+            <div class="author-mark">A</div>
+            <div>
+              <div class="author-name">Anjali M.</div>
+              <div class="author-detail">Skin & Spa</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"I got my hair color and nails done here and had a wonderful experience. Special thanks to Arif for the hair color — Akhila did my nails and her art is very precise and absolutely amazing!"</p>
+          <div class="author">
+            <div class="author-mark">V</div>
+            <div>
+              <div class="author-name">Varshini Shatagopam</div>
+              <div class="author-detail">Hair Colour & Nails</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"An unassuming place for excellent customer service. Kind and polite staff. 5-star service by hair stylist Sam — genuine advice, not just upselling. Clean and hygienic."</p>
+          <div class="author">
+            <div class="author-mark">S</div>
+            <div>
+              <div class="author-name">Santosh Chaurasia</div>
+              <div class="author-detail">Hair Styling · Local Guide</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Amazed at the excellent service by Sameer, Malleshwari, and Varsha. Jaipal even sourced a product they don't carry just to help me out. Truly exceptional customer care — highly recommend."</p>
+          <div class="author">
+            <div class="author-mark">L</div>
+            <div>
+              <div class="author-name">Lalith Raj G.</div>
+              <div class="author-detail">Hair Care</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"First time at BU and I was apprehensive — they proved me completely wrong. Absolutely perfect service, 100% satisfied. The overall environment was superb. Thank you Be You!"</p>
+          <div class="author">
+            <div class="author-mark">J</div>
+            <div>
+              <div class="author-name">Jeevitha Mareedu</div>
+              <div class="author-detail">First Visit</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Got my haircut done by Sameer — he did an awesome job! Really happy with the look and styling. Highly recommend!"</p>
+          <div class="author">
+            <div class="author-mark">G</div>
+            <div>
+              <div class="author-name">Gudivada Narendra Babu</div>
+              <div class="author-detail">Haircut & Styling</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PHILOSOPHY (Split-lock) ═══════════════════ -->
+<section id="philosophy">
+  <div class="container">
+    <div class="split-section">
+
+      <div class="reveal-left">
+        <div class="split-image-wrap">
+          <div class="mask-reveal">
+            <img src="Images/interior_1.jpg" alt="Be You Salon Interior" loading="lazy" />
+          </div>
+          <div class="split-image-tag">— A space that breathes</div>
+        </div>
+      </div>
+
+      <div class="split-text reveal-right">
+        <span class="eyebrow">Our Philosophy</span>
+        <h2 class="h-section">A sanctuary for the<br/><em>self you remember.</em></h2>
+        <p class="body-lg">We believe beauty isn't applied — it's revealed. Every chair at Be You Salon is designed for stillness; every service crafted to bring you back to yourself.</p>
+
+        <ul class="split-list">
+          <li>
+            <span class="num">01</span>
+            <strong>Personal consultation</strong>
+            <span style="color:rgba(245,239,230,.4);font-size:.85rem">Always</span>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <strong>Premium products only</strong>
+            <span style="color:rgba(245,239,230,.4);font-size:.85rem">Imported</span>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <strong>Trained, certified team</strong>
+            <span style="color:rgba(245,239,230,.4);font-size:.85rem">Verified</span>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <strong>Spotless hygiene standards</strong>
+            <span style="color:rgba(245,239,230,.4);font-size:.85rem">Daily</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section id="services">
+  <div class="container">
+
+    <div class="services-header">
+      <div class="reveal">
+        <span class="eyebrow">What We Offer</span>
+        <h2 class="h-section" style="margin-top:1.5rem">Refined services,<br/>thoughtfully <em>curated.</em></h2>
+      </div>
+      <p class="body-lg reveal" style="transition-delay:.15s">Each treatment is performed by trained specialists using premium products. Pricing on enquiry — every service is tailored to you.</p>
+    </div>
+
+    <div class="services-list">
+
+      <div class="service-row reveal">
+        <span class="service-num">— 01</span>
+        <div>
+          <h3 class="service-title">Hair Artistry</h3>
+          <div class="service-tags">
+            <span>Cut</span><span>Colour</span><span>Balayage</span><span>Extensions</span>
+          </div>
+        </div>
+        <p class="service-desc">From precision cuts shaped to your face to hand-painted balayage that catches the light.</p>
+        <a href="tel:+919014113750" class="service-cta">Enquire <span>→</span></a>
+      </div>
+
+      <div class="service-row reveal">
+        <span class="service-num">— 02</span>
+        <div>
+          <h3 class="service-title">Skin & Facials</h3>
+          <div class="service-tags">
+            <span>Hydra</span><span>Anti-age</span><span>Brightening</span><span>Acne</span>
+          </div>
+        </div>
+        <p class="service-desc">Targeted facials and skin therapies that restore clarity, tone, and your natural luminosity.</p>
+        <a href="tel:+919014113750" class="service-cta">Enquire <span>→</span></a>
+      </div>
+
+      <div class="service-row reveal">
+        <span class="service-num">— 03</span>
+        <div>
+          <h3 class="service-title">Bridal Couture</h3>
+          <div class="service-tags">
+            <span>Pre-Bridal</span><span>HD Makeup</span><span>Trials</span><span>Family Pkg</span>
+          </div>
+        </div>
+        <p class="service-desc">A months-long ritual of preparation culminating in a look that's unmistakably yours.</p>
+        <a href="tel:+919014113750" class="service-cta">Enquire <span>→</span></a>
+      </div>
+
+      <div class="service-row reveal">
+        <span class="service-num">— 04</span>
+        <div>
+          <h3 class="service-title">Spa & Body</h3>
+          <div class="service-tags">
+            <span>Aroma</span><span>Deep Tissue</span><span>Detox</span>
+          </div>
+        </div>
+        <p class="service-desc">Slow, intentional rituals designed to release tension and restore your natural rhythm.</p>
+        <a href="tel:+919014113750" class="service-cta">Enquire <span>→</span></a>
+      </div>
+
+      <div class="service-row reveal">
+        <span class="service-num">— 05</span>
+        <div>
+          <h3 class="service-title">Refined Grooming</h3>
+          <div class="service-tags">
+            <span>Mani</span><span>Pedi</span><span>Threading</span><span>Wax</span>
+          </div>
+        </div>
+        <p class="service-desc">The small details that complete the picture — pristine, gentle, never rushed.</p>
+        <a href="tel:+919014113750" class="service-cta">Enquire <span>→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SIGNATURE: BEFORE/AFTER ═══════════════════ -->
+<section id="signature">
+  <div class="signature-bg"></div>
+  <div class="container">
+
+    <div class="signature-header reveal">
+      <span class="eyebrow">The Be You Difference</span>
+      <h2 class="h-section">The <em>transformation</em><br/>experience.</h2>
+      <p class="body-lg">Drag to reveal. Every result is the product of careful consultation, premium technique, and uncompromising attention to detail.</p>
+    </div>
+
+    <div class="compare-wrap reveal" id="compareWrap" style="transition-delay:.2s">
+      <img class="compare-img" src="Images/hair_2.jpg" alt="Before" />
+      <img class="compare-top" id="compareTop" src="Images/hair_6.jpg" alt="After" />
+      <div class="compare-divider" id="compareDivider"></div>
+      <div class="compare-handle" id="compareHandle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+          <polyline points="9 18 15 12 9 6" style="transform:translateX(6px)"></polyline>
+        </svg>
+      </div>
+      <div class="compare-label before">Before</div>
+      <div class="compare-label after">After</div>
+    </div>
+
+    <p class="compare-hint">← Drag to see the transformation →</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ BRIDAL ═══════════════════ -->
+<section id="bridal">
+  <div class="bridal-bg" id="bridalBg"></div>
+  <div class="bridal-overlay"></div>
+
+  <div class="container">
+    <div class="bridal-content reveal">
+      <span class="eyebrow">For the most important day</span>
+      <h2 class="h-section" style="margin-top:1.6rem;color:#fff">Your wedding,<br/><em>etched in light.</em></h2>
+      <p class="body-lg" style="margin-top:2rem;max-width:520px;color:rgba(245,239,230,.75)">A bridal experience at Be You Salon begins long before the day itself. We meet you, study your skin, listen to your vision — and shape every ritual around it. Trials, pre-bridal regimens, family packages, the morning of: every moment, choreographed.</p>
+      <p class="bridal-quote">"You don't just look your best — you feel held, understood, and entirely yourself."</p>
+
+      <div class="bridal-actions">
+        <a href="tel:+919014113750" class="btn btn-gold">Begin Your Bridal Journey</a>
+        <a href="https://wa.me/919014113750?text=Hi%20Be%20You%20Salon%2C%20I%27d%20like%20to%20know%20more%20about%20bridal%20packages." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <span class="bridal-side-meta">Bridal · Couture · 2025</span>
+</section>
+
+<!-- ═══════════════════ GALLERY ═══════════════════ -->
+<section id="gallery">
+  <div class="container">
+
+    <div class="gallery-header">
+      <div class="reveal">
+        <span class="eyebrow">Visual Journal</span>
+        <h2 class="h-section" style="margin-top:1.5rem">Moments from<br/>the <em>chair.</em></h2>
+      </div>
+      <p class="body-lg reveal" style="max-width:340px;transition-delay:.15s">A quiet record of the work we do, the spaces we hold, and the people we transform.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item gx-1 reveal"><img src="Images/hair_1.jpg" alt="Hair Styling" loading="lazy" /><span class="gallery-caption">— Signature cut</span></div>
+      <div class="gallery-item gx-2 reveal" style="transition-delay:.05s"><img src="Images/nails_1.jpg" alt="Nail Art" loading="lazy" /><span class="gallery-caption">— Nail couture</span></div>
+      <div class="gallery-item gx-3 reveal" style="transition-delay:.1s"><img src="Images/interior_3.jpg" alt="Salon Interior" loading="lazy" /><span class="gallery-caption">— The space</span></div>
+      <div class="gallery-item gx-4 reveal" style="transition-delay:.15s"><img src="Images/hair_4.jpg" alt="Hair Colour" loading="lazy" /><span class="gallery-caption">— Hand-painted colour</span></div>
+      <div class="gallery-item gx-5 reveal" style="transition-delay:.2s"><img src="Images/hair_3.jpg" alt="Hair Treatment" loading="lazy" /><span class="gallery-caption">— Repair ritual</span></div>
+      <div class="gallery-item gx-6 reveal" style="transition-delay:.25s"><img src="Images/hair_6.jpg" alt="Hair Styling" loading="lazy" /><span class="gallery-caption">— Bridal hair</span></div>
+      <div class="gallery-item gx-7 reveal" style="transition-delay:.3s"><img src="Images/nails_3.jpg" alt="Nail Care" loading="lazy" /><span class="gallery-caption">— Detail work</span></div>
+      <div class="gallery-item gx-8 reveal" style="transition-delay:.35s"><img src="Images/interior_4.jpg" alt="Salon Space" loading="lazy" /><span class="gallery-caption">— The lounge</span></div>
+      <div class="gallery-item gx-9 reveal" style="transition-delay:.4s"><img src="Images/hair_5.jpg" alt="Hair Styling" loading="lazy" /><span class="gallery-caption">— Final touch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PARALLAX QUOTE ═══════════════════ -->
+<section id="quote-block">
+  <div class="quote-bg-layer" id="quoteBg"></div>
+  <div class="container-sm">
+    <div class="reveal">
+      <span class="quote-mark">"</span>
+      <p class="quote-body">Beauty is not in the face. It is a light in the heart — we just help yours find the room to shine.</p>
+      <div class="quote-author">— The Be You Philosophy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LOCATION ═══════════════════ -->
+<section id="location">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow" style="justify-content:center">Visit the Salon</span>
+      <h2 class="h-section" style="margin-top:1.5rem">Find your way<br/><em>to us.</em></h2>
+    </div>
+
+    <div class="location-grid">
+
+      <div class="contact-block reveal-left">
+        <div class="contact-row">
+          <div class="contact-label">Address</div>
+          <div>
+            <div class="contact-value">Kompally — Suchitra</div>
+            <div class="contact-sub">Hyderabad, Telangana, India</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Phone</div>
+          <div>
+            <div class="contact-value"><a href="tel:+919014113750">090141 13750</a></div>
+            <div class="contact-sub">Calls answered Mon — Sun</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">WhatsApp</div>
+          <div>
+            <div class="contact-value"><a href="https://wa.me/919014113750" target="_blank" rel="noopener">+91 90141 13750</a></div>
+            <div class="contact-sub">Quickest way to book</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Hours</div>
+          <div class="hours">
+            <div class="hours-row"><strong>Mon — Fri</strong><span>10:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><strong>Saturday</strong><span>9:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><strong>Sunday</strong><span>9:00 AM – 9:00 PM</span></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label"></div>
+          <a href="https://maps.app.goo.gl/RAaYiSVYewe6iwhx8" target="_blank" rel="noopener" class="btn-arrow">Get Directions</a>
+        </div>
+      </div>
+
+      <div class="map-frame reveal-right">
+        <iframe
+          title="Be You Salon Map"
+          src="https://www.google.com/maps?q=Be%20You%20Salon%20Kompally%20Suchitra%20Hyderabad&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <div class="map-tag">
+          <div class="h-display">Be You Salon</div>
+          <div class="body-mute">Kompally — Suchitra<br/>Hyderabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<section id="cta">
+  <div class="cta-bg" id="ctaBg"></div>
+  <div class="container cta-content reveal">
+    <span class="eyebrow" style="justify-content:center">Limited slots daily</span>
+    <h2 class="h-section">Ready for your<br/><em>transformation?</em></h2>
+    <p class="body-lg">Book a chair, a ritual, or an entire bridal journey — your moment begins with a single call.</p>
+    <div class="cta-actions">
+      <a href="tel:+919014113750" class="btn btn-gold">Book Your Slot Now</a>
+      <a href="https://wa.me/919014113750" target="_blank" rel="noopener" class="btn btn-outline">Message on WhatsApp</a>
+    </div>
+    <p class="cta-marquee-text">Open today · 10:00 AM – 9:00 PM</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-large">Be<em>You</em> Salon</div>
+        <p class="footer-tagline">A premium beauty destination in Kompally — Suchitra, Hyderabad. Where care, craft, and confidence converge.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#trust">Our Story</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#signature">Transformations</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul class="footer-links">
+          <li><a href="#location">Kompally — Suchitra</a></li>
+          <li><a href="tel:+919014113750">090141 13750</a></li>
+          <li><a href="https://wa.me/919014113750" target="_blank">WhatsApp</a></li>
+          <li><a href="https://maps.app.goo.gl/RAaYiSVYewe6iwhx8" target="_blank">Directions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul class="footer-links">
+          <li>Mon — Fri · 10am – 9pm</li>
+          <li>Saturday · 9am – 9pm</li>
+          <li>Sunday · 9am – 9pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Be You Salon · All rights reserved</span>
+      <span>Designed by <a href="#">CRUX Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════ FAB ═══════════════════ -->
+<a href="https://wa.me/919014113750" target="_blank" rel="noopener" class="fab-whatsapp" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<a href="book.html" id="fabBook" class="fab-book" aria-label="Book an Appointment">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+  </svg>
+  Book Appointment
+</a>
+
+<button class="fab-top" id="fabTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<!-- ═══════════════════ SCRIPT ═══════════════════ -->
+<script>
+(() => {
+  /* ── Nav ── */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ── Mobile menu ── */
+  const ham = document.getElementById('hamburger');
+  const mobile = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mobile.classList.toggle('open');
+  });
+  document.querySelectorAll('.m-link').forEach(a => {
+    a.addEventListener('click', () => {
+      ham.classList.remove('open');
+      mobile.classList.remove('open');
+    });
+  });
+
+  /* ── Scroll progress ── */
+  const progress = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = pct + '%';
+  }, {passive:true});
+
+  /* ── Reveal observer ── */
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .mask-reveal, .line-reveal');
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        ro.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+
+  reveals.forEach(el => ro.observe(el));
+
+  /* ── Parallax (multiple layers) ── */
+  const parallaxTargets = [
+    {el: document.getElementById('heroBg'),   speed: 0.35, section: document.getElementById('hero')},
+    {el: document.getElementById('quoteBg'),  speed: 0.25, section: document.getElementById('quote-block')},
+    {el: document.getElementById('bridalBg'), speed: 0.20, section: document.getElementById('bridal')},
+    {el: document.getElementById('ctaBg'),    speed: 0.20, section: document.getElementById('cta')},
+  ];
+
+  let ticking = false;
+  const updateParallax = () => {
+    const vh = window.innerHeight;
+    parallaxTargets.forEach(({el, speed, section}) => {
+      if (!el || !section) return;
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      const center = rect.top + rect.height / 2 - vh / 2;
+      const shift = -center * speed;
+      el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }, {passive:true});
+  updateParallax();
+
+  /* ── Before/After slider ── */
+  const compare = document.getElementById('compareWrap');
+  const compareTop = document.getElementById('compareTop');
+  const compareDivider = document.getElementById('compareDivider');
+  const compareHandle = document.getElementById('compareHandle');
+
+  let dragging = false;
+
+  const setCompare = (pct) => {
+    pct = Math.max(0, Math.min(100, pct));
+    compareTop.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    compareDivider.style.left = pct + '%';
+    compareHandle.style.left = pct + '%';
+  };
+
+  const onMove = (clientX) => {
+    const rect = compare.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setCompare(pct);
+  };
+
+  compare.addEventListener('mousedown', (e) => { dragging = true; onMove(e.clientX); });
+  window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX); });
+  window.addEventListener('mouseup', () => dragging = false);
+
+  compare.addEventListener('touchstart', (e) => { dragging = true; onMove(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('touchmove',  (e) => { if (dragging) onMove(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('touchend',   () => dragging = false);
+
+  // Auto-animate once on first scroll into view
+  let compareSeen = false;
+  const compareObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !compareSeen) {
+        compareSeen = true;
+        let p = 50, dir = 1, target = 75;
+        const tick = () => {
+          p += dir * 1.2;
+          if (p >= target) { dir = -1; target = 25; }
+          else if (p <= target && dir === -1) { dir = 1; target = 50; setCompare(p); return; }
+          setCompare(p);
+          if (Math.abs(p - 50) > 0.5 || dir === 1) requestAnimationFrame(tick);
+        };
+        setTimeout(() => requestAnimationFrame(tick), 600);
+      }
+    });
+  }, {threshold:0.3});
+  compareObserver.observe(compare);
+
+  /* ── Scroll to top + Book FAB visibility ── */
+  const fabTop = document.getElementById('fabTop');
+  const fabBook = document.getElementById('fabBook');
+  const updateFabs = () => {
+    const past = window.scrollY > window.innerHeight * 0.85;
+    fabTop.classList.toggle('show', past);
+    fabBook.classList.toggle('show', past);
+  };
+  window.addEventListener('scroll', updateFabs, {passive:true});
+  window.addEventListener('resize', updateFabs);
+  updateFabs();
+  fabTop.addEventListener('click', () => {
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ── Smooth anchor scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if (id.length < 2) return;
+      const t = document.querySelector(id);
+      if (t) {
+        e.preventDefault();
+        t.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
